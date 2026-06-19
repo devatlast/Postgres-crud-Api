@@ -1,5 +1,5 @@
-Postgres CRUD API Collection
-This collection provides a set of REST API endpoints for interacting with a PostgreSQL-backed application running locally on _http://localhost:3000_. 
+Postgres_crud_API
+This Test Suite provides a set of REST API endpoints for interacting with a PostgreSQL-backed application running locally on _http://localhost:3000_. 
 It covers core CRUD operations and query endpoints across three primary resource domains: Employees , Projects_status and Projects____.
 
 Employees
