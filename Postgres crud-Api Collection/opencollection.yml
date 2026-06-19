@@ -1,0 +1,90 @@
+opencollection: 1.0.0
+
+info:
+  name: Postgres crud-Api Collection
+
+request:
+  scripts:
+    - type: after-response
+      code: "const statusCode = res.getStatus();\r
+
+        const errorCodes = [400, 401, 403, 404, 500, 502, 503];\r
+
+        \r
+
+        // 1. Console Warn on Errors\r
+
+        if (errorCodes.includes(statusCode)) {\r
+
+        \    console.warn('[ALERT] Bad Result Code: ' + statusCode);\r
+
+        }\r
+
+        \r
+
+        // 2. Success Tests\r
+
+        if (statusCode === 200) {\r
+
+        \    test('Status is 200 OK', () => { expect(res.getStatus()).to.equal(200); });\r
+
+        \    test('Response time under 800ms', () => { expect(res.getResponseTime()).to.be.below(800); });\r
+
+        \    test('JSON is not empty', () => {\r
+
+        \        const data = res.getBody();\r
+
+        \        expect(Object.keys(data).length).to.be.above(0);\r
+
+        \    });\r
+
+        }"
+
+docs:
+  content: |-
+    # _**Postgres CRUD API Collection**_
+
+    _This collection provides a set of REST API endpoints for interacting with a PostgreSQL-backed application running locally on_ `_http://localhost:3000_`_. It covers core CRUD operations and query endpoints across three primary resource domains:_ _**Employees**_ _,_ _**Projects_status**_ _and_ _**Projects**____._
+
+    ---
+
+    ### _Employees_
+
+    _Endpoints for managing employee records:_
+
+    - _**Get employees**_ _— Retrieve a list of all employees._
+        
+    - _**Create employee**_ _— Add a new employee record._
+        
+    - _**Delete employee**_ _— Remove an existing employee by ID._
+        
+
+    ---
+
+    ### _Projects_
+
+    _Endpoints for querying project data and statuses:_
+
+    - _**Get projects**_ _— Retrieve all projects._
+        
+    - _**Get project status**_ _— Fetch the status information for projects._
+        
+    - _**Get project details**_ _— Get detailed information about projects._
+        
+    - _**Get completed projects**_ _— Filter and retrieve only completed projects._
+        
+    - _**Get pending projects**_ _— Filter and retrieve only pending projects._
+        
+
+    ---
+
+    ### _Environment_
+
+    _This collection is used alongside the_ `_crudApi-Env_` _environment, which provides the_ `_baseUrl_` _variable to configure the target server._
+  type: text/markdown
+bundled: false
+extensions:
+  bruno:
+    ignore:
+      - node_modules
+      - .git

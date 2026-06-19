@@ -1,0 +1,124 @@
+info:
+  name: Get projects-details
+  type: http
+  seq: 3
+
+http:
+  method: GET
+  url: http://localhost:3000/projects-details
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+examples:
+  - name: 200 OK
+    request:
+      url: http://localhost:3000/projects-details
+      method: GET
+    response:
+      status: 200
+      statusText: OK
+      headers:
+        - name: X-Powered-By
+          value: Express
+        - name: Content-Type
+          value: application/json
+        - name: Content-Length
+          value: "1286"
+        - name: ETag
+          value: W/"506-n9eHm38gUCfdYS9FenoXVEuy2ok"
+        - name: Date
+          value: Thu, 18 Jun 2026 13:15:20 GMT
+        - name: Connection
+          value: keep-alive
+        - name: Keep-Alive
+          value: timeout=5
+      body:
+        type: json
+        data: |-
+          [
+              {
+                  "employees": "Anu Oluwa",
+                  "department": "It",
+                  "project_name": "Cloud Migration",
+                  "budget": 150000,
+                  "status": "pending",
+                  "salary": 45000
+              },
+              {
+                  "employees": "emma Joy",
+                  "department": "Hr",
+                  "project_name": "Database Overhaul",
+                  "budget": 85000,
+                  "status": "completed",
+                  "salary": 95000
+              },
+              {
+                  "employees": "Anu Oluwa",
+                  "department": "It",
+                  "project_name": "Cloud Migration",
+                  "budget": 150000,
+                  "status": "completed",
+                  "salary": 45000
+              },
+              {
+                  "employees": "Mark xavier",
+                  "department": "It",
+                  "project_name": "Automation Engine",
+                  "budget": 65000,
+                  "status": "pending",
+                  "salary": 50000
+              },
+              {
+                  "employees": "Mark xavier",
+                  "department": "It",
+                  "project_name": "Social Media Ads",
+                  "budget": 258000,
+                  "status": "pending",
+                  "salary": 50000
+              },
+              {
+                  "employees": "John November",
+                  "department": "marketing",
+                  "project_name": "Tv Adverts",
+                  "budget": 182000,
+                  "status": "in progress",
+                  "salary": 40000
+              },
+              {
+                  "employees": "Jacob Lanre",
+                  "department": "marketing",
+                  "project_name": "Ui Redesign",
+                  "budget": 35000,
+                  "status": "pending",
+                  "salary": 42000
+              },
+              {
+                  "employees": "emma Joy",
+                  "department": "Hr",
+                  "project_name": "control room setup",
+                  "budget": 296000,
+                  "status": "completed",
+                  "salary": 95000
+              },
+              {
+                  "employees": "emma Joy",
+                  "department": "Hr",
+                  "project_name": "team supervision",
+                  "budget": 38000,
+                  "status": "approved",
+                  "salary": 95000
+              },
+              {
+                  "employees": "florence jaguda",
+                  "department": "Hr",
+                  "project_name": null,
+                  "budget": null,
+                  "status": null,
+                  "salary": 139500
+              }
+          ]

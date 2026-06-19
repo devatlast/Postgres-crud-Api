@@ -1,0 +1,73 @@
+info:
+  name: Delete employee
+  type: http
+  seq: 3
+
+http:
+  method: DELETE
+  url: http://localhost:3000/employees/2
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+examples:
+  - name: 500 Internal error
+    request:
+      url: http://localhost:3000/employees/2
+      method: DELETE
+    response:
+      status: 500
+      statusText: Internal Server Error
+      headers:
+        - name: X-Powered-By
+          value: Express
+        - name: Content-Type
+          value: application/json
+        - name: Content-Length
+          value: "38"
+        - name: ETag
+          value: W/"26-gErAaIv8+SVvkWSQ/R9GVeXHxtM"
+        - name: Date
+          value: Thu, 18 Jun 2026 14:00:16 GMT
+        - name: Connection
+          value: keep-alive
+        - name: Keep-Alive
+          value: timeout=5
+      body:
+        type: json
+        data: |-
+          {
+              "error": "Failed to delete employees"
+          }
+  - name: Delete employee
+    request:
+      url: http://localhost:3000/employees/2
+      method: DELETE
+    response:
+      status: 200
+      statusText: OK
+      headers:
+        - name: X-Powered-By
+          value: Express
+        - name: Content-Type
+          value: application/json
+        - name: Content-Length
+          value: "38"
+        - name: ETag
+          value: W/"26-gErAaIv8+SVvkWSQ/R9GVeXHxtM"
+        - name: Date
+          value: Thu, 18 Jun 2026 14:00:16 GMT
+        - name: Connection
+          value: keep-alive
+        - name: Keep-Alive
+          value: timeout=5
+      body:
+        type: json
+        data: |-
+          {
+              "message": "Employee deleted"
+          }

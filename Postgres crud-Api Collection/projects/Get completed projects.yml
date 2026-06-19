@@ -1,0 +1,68 @@
+info:
+  name: Get completed projects
+  type: http
+  seq: 4
+
+http:
+  method: GET
+  url: http://localhost:3000/completed-projects
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+examples:
+  - name: Get completed projects
+    request:
+      url: http://localhost:3000/completed-projects
+      method: GET
+    response:
+      status: 200
+      statusText: OK
+      headers:
+        - name: X-Powered-By
+          value: Express
+        - name: Content-Type
+          value: application/json
+        - name: Content-Length
+          value: "387"
+        - name: ETag
+          value: W/"183-p57/CMm4exLhxxJILrFcieOF/3w"
+        - name: Date
+          value: Thu, 18 Jun 2026 13:20:04 GMT
+        - name: Connection
+          value: keep-alive
+        - name: Keep-Alive
+          value: timeout=5
+      body:
+        type: json
+        data: |-
+          [
+              {
+                  "fullname": "Anu Oluwa",
+                  "department": "It",
+                  "project_name": "Cloud Migration",
+                  "budget": 150000,
+                  "status": "completed",
+                  "salary": 45000
+              },
+              {
+                  "fullname": "emma Joy",
+                  "department": "Hr",
+                  "project_name": "Database Overhaul",
+                  "budget": 85000,
+                  "status": "completed",
+                  "salary": 95000
+              },
+              {
+                  "fullname": "emma Joy",
+                  "department": "Hr",
+                  "project_name": "control room setup",
+                  "budget": 296000,
+                  "status": "completed",
+                  "salary": 95000
+              }
+          ]

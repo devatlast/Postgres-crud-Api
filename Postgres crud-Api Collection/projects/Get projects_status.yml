@@ -1,0 +1,135 @@
+info:
+  name: Get projects_status
+  type: http
+  seq: 2
+
+http:
+  method: GET
+  url: http://localhost:3000/project_status
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+examples:
+  - name: 404 Invalid Query
+    request:
+      url: http://localhost:3000/projects_status
+      method: GET
+    response:
+      status: 404
+      statusText: Not Found
+      headers:
+        - name: X-Powered-By
+          value: Express
+        - name: Content-Security-Policy
+          value: default-src 'none'
+        - name: X-Content-Type-Options
+          value: nosniff
+        - name: Content-Type
+          value: text/html
+        - name: Content-Length
+          value: "154"
+        - name: Date
+          value: Thu, 18 Jun 2026 13:10:32 GMT
+        - name: Connection
+          value: keep-alive
+        - name: Keep-Alive
+          value: timeout=5
+      body:
+        type: html
+        data: |-
+          <!DOCTYPE html>
+          <html lang="en">
+              <head>
+                  <meta charset="utf-8">
+                  <title>Error</title>
+              </head>
+              <body>
+                  <pre>Cannot GET /projects_status</pre>
+              </body>
+          </html>
+  - name: 200 OK
+    request:
+      url: http://localhost:3000/project_status
+      method: GET
+    response:
+      status: 200
+      statusText: OK
+      headers:
+        - name: X-Powered-By
+          value: Express
+        - name: Content-Type
+          value: application/json
+        - name: Content-Length
+          value: "824"
+        - name: ETag
+          value: W/"338-f2kimKbfMkdcEz4oHejPEOCfh14"
+        - name: Date
+          value: Thu, 18 Jun 2026 13:11:47 GMT
+        - name: Connection
+          value: keep-alive
+        - name: Keep-Alive
+          value: timeout=5
+      body:
+        type: json
+        data: |-
+          [
+              {
+                  "status_id": 1,
+                  "project_id": 1,
+                  "status": "pending",
+                  "updated_at": "2026-06-08T12:19:14.986Z"
+              },
+              {
+                  "status_id": 2,
+                  "project_id": 2,
+                  "status": "completed",
+                  "updated_at": "2026-06-08T12:19:14.986Z"
+              },
+              {
+                  "status_id": 3,
+                  "project_id": 1,
+                  "status": "completed",
+                  "updated_at": "2026-06-08T12:19:14.986Z"
+              },
+              {
+                  "status_id": 4,
+                  "project_id": 3,
+                  "status": "pending",
+                  "updated_at": "2026-06-08T12:19:14.986Z"
+              },
+              {
+                  "status_id": 5,
+                  "project_id": 6,
+                  "status": "pending",
+                  "updated_at": "2026-06-08T12:19:14.986Z"
+              },
+              {
+                  "status_id": 6,
+                  "project_id": 5,
+                  "status": "in progress",
+                  "updated_at": "2026-06-08T12:19:14.986Z"
+              },
+              {
+                  "status_id": 7,
+                  "project_id": 4,
+                  "status": "pending",
+                  "updated_at": "2026-06-08T12:19:14.986Z"
+              },
+              {
+                  "status_id": 10,
+                  "project_id": 8,
+                  "status": "completed",
+                  "updated_at": "2026-06-09T08:58:56.898Z"
+              },
+              {
+                  "status_id": 11,
+                  "project_id": 7,
+                  "status": "approved",
+                  "updated_at": "2026-06-09T08:58:56.898Z"
+              }
+          ]

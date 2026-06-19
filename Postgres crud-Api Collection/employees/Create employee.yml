@@ -1,0 +1,127 @@
+info:
+  name: Create employee
+  type: http
+  seq: 2
+
+http:
+  method: POST
+  url: http://localhost:3000/employees
+  body:
+    type: json
+    data: "{\r
+
+      \    \"first_name\":\"ireti\",\r
+
+      \    \"last_name\":\"ogo\",\r
+
+      \    \"department\":\"It\",\r
+
+      \    \"salary\":118000,\r
+
+      \    \"manager_id\":2\r
+
+      }"
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+examples:
+  - name: 404 Not found
+    request:
+      url: http://localhost:3000/eployees
+      method: POST
+      body:
+        type: json
+        data: "{\r
+
+          \    \"first_name\":\"ireti\",\r
+
+          \    \"last_name\":\"ogo\",\r
+
+          \    \"department\":\"It\",\r
+
+          \    \"salary\":118000,\r
+
+          \    \"manager_id\":2\r
+
+          }"
+    response:
+      status: 404
+      statusText: Not Found
+      headers:
+        - name: X-Powered-By
+          value: Express
+        - name: Content-Security-Policy
+          value: default-src 'none'
+        - name: X-Content-Type-Options
+          value: nosniff
+        - name: Content-Type
+          value: text/html
+        - name: Content-Length
+          value: "148"
+        - name: Date
+          value: Thu, 18 Jun 2026 13:25:34 GMT
+        - name: Connection
+          value: keep-alive
+        - name: Keep-Alive
+          value: timeout=5
+      body:
+        type: html
+        data: |-
+          <!DOCTYPE html>
+          <html lang="en">
+              <head>
+                  <meta charset="utf-8">
+                  <title>Error</title>
+              </head>
+              <body>
+                  <pre>Cannot POST /eployees</pre>
+              </body>
+          </html>
+  - name: 500 Internal server
+    request:
+      url: http://localhost:3000/employees
+      method: POST
+      body:
+        type: json
+        data: "{\r
+
+          \    \"first_name\":\"ireti\",\r
+
+          \    \"last_name\":\"ogo\",\r
+
+          \    \"department\":\"It\",\r
+
+          \    \"salary\":118000,\r
+
+          \    \"manager_id\":2\r
+
+          }"
+    response:
+      status: 500
+      statusText: Internal Server Error
+      headers:
+        - name: X-Powered-By
+          value: Express
+        - name: Content-Type
+          value: application/json
+        - name: Content-Length
+          value: "41"
+        - name: ETag
+          value: W/"29-onDpYgRRUrh7NRibxfRjMS0cY7c"
+        - name: Date
+          value: Thu, 18 Jun 2026 13:26:21 GMT
+        - name: Connection
+          value: keep-alive
+        - name: Keep-Alive
+          value: timeout=5
+      body:
+        type: json
+        data: |-
+          {
+              "error": "Failed to create new employee"
+          }

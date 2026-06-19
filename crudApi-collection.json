@@ -1,0 +1,876 @@
+{
+  "info": {
+    "_postman_id": "b9307317-1ebf-46e4-aab0-d78dc7483a67",
+    "name": "Postgres crud-Api Collection",
+    "description": "# _**Postgres CRUD API Collection**_\n\n_This collection provides a set of REST API endpoints for interacting with a PostgreSQL-backed application running locally on_ `_http://localhost:3000_`_. It covers core CRUD operations and query endpoints across three primary resource domains:_ _**Employees**_ _,_ _**Projects_status**_ _and_ _**Projects**____._\n\n---\n\n### _Employees_\n\n_Endpoints for managing employee records:_\n\n- _**Get employees**_ _— Retrieve a list of all employees._\n    \n- _**Create employee**_ _— Add a new employee record._\n    \n- _**Delete employee**_ _— Remove an existing employee by ID._\n    \n\n---\n\n### _Projects_\n\n_Endpoints for querying project data and statuses:_\n\n- _**Get projects**_ _— Retrieve all projects._\n    \n- _**Get project status**_ _— Fetch the status information for projects._\n    \n- _**Get project details**_ _— Get detailed information about projects._\n    \n- _**Get completed projects**_ _— Filter and retrieve only completed projects._\n    \n- _**Get pending projects**_ _— Filter and retrieve only pending projects._\n    \n\n---\n\n### _Environment_\n\n_This collection is used alongside the_ `_crudApi-Env_` _environment, which provides the_ `_baseUrl_` _variable to configure the target server._",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "54348994",
+    "_collection_link": "https://go.postman.co/collection/54348994-b9307317-1ebf-46e4-aab0-d78dc7483a67?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "employees",
+      "item": [
+        {
+          "name": "Get employees",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:3000/employees",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "3000",
+              "path": [
+                "employees"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "Get employees",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "http://localhost:3000/employees",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "3000",
+                  "path": [
+                    "employees"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "X-Powered-By",
+                  "value": "Express"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json",
+                  "description": "",
+                  "type": "text"
+                },
+                {
+                  "key": "Content-Length",
+                  "value": "608"
+                },
+                {
+                  "key": "ETag",
+                  "value": "W/\"260-8pdN1RJbihVWsIyoO15q3CtShUg\""
+                },
+                {
+                  "key": "Date",
+                  "value": "Thu, 18 Jun 2026 12:58:38 GMT"
+                },
+                {
+                  "key": "Connection",
+                  "value": "keep-alive"
+                },
+                {
+                  "key": "Keep-Alive",
+                  "value": "timeout=5"
+                }
+              ],
+              "cookie": [],
+              "body": "[\n    {\n        \"id\": 1,\n        \"first_name\": \"John\",\n        \"last_name\": \"November\",\n        \"department\": \"marketing\",\n        \"salary\": 40000,\n        \"manager_id\": 2\n    },\n    {\n        \"id\": 2,\n        \"first_name\": \"Anu\",\n        \"last_name\": \"Oluwa\",\n        \"department\": \"It\",\n        \"salary\": 45000,\n        \"manager_id\": 2\n    },\n    {\n        \"id\": 3,\n        \"first_name\": \"Jacob\",\n        \"last_name\": \"Lanre\",\n        \"department\": \"marketing\",\n        \"salary\": 42000,\n        \"manager_id\": 2\n    },\n    {\n        \"id\": 4,\n        \"first_name\": \"Mark\",\n        \"last_name\": \"xavier\",\n        \"department\": \"It\",\n        \"salary\": 50000,\n        \"manager_id\": 2\n    },\n    {\n        \"id\": 5,\n        \"first_name\": \"emma\",\n        \"last_name\": \"Joy\",\n        \"department\": \"Hr\",\n        \"salary\": 95000,\n        \"manager_id\": 1\n    },\n    {\n        \"id\": 6,\n        \"first_name\": \"florence\",\n        \"last_name\": \"jaguda\",\n        \"department\": \"Hr\",\n        \"salary\": 139500,\n        \"manager_id\": null\n    }\n]"
+            }
+          ]
+        },
+        {
+          "name": "Create employee",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"first_name\":\"ireti\",\r\n    \"last_name\":\"ogo\",\r\n    \"department\":\"It\",\r\n    \"salary\":118000,\r\n    \"manager_id\":2\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:3000/employees",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "3000",
+              "path": [
+                "employees"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "404 Not found",
+              "originalRequest": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n    \"first_name\":\"ireti\",\r\n    \"last_name\":\"ogo\",\r\n    \"department\":\"It\",\r\n    \"salary\":118000,\r\n    \"manager_id\":2\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "http://localhost:3000/eployees",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "3000",
+                  "path": [
+                    "eployees"
+                  ]
+                }
+              },
+              "status": "Not Found",
+              "code": 404,
+              "_postman_previewlanguage": "html",
+              "header": [
+                {
+                  "key": "X-Powered-By",
+                  "value": "Express"
+                },
+                {
+                  "key": "Content-Security-Policy",
+                  "value": "default-src 'none'"
+                },
+                {
+                  "key": "X-Content-Type-Options",
+                  "value": "nosniff"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "text/html",
+                  "description": "",
+                  "type": "text"
+                },
+                {
+                  "key": "Content-Length",
+                  "value": "148"
+                },
+                {
+                  "key": "Date",
+                  "value": "Thu, 18 Jun 2026 13:25:34 GMT"
+                },
+                {
+                  "key": "Connection",
+                  "value": "keep-alive"
+                },
+                {
+                  "key": "Keep-Alive",
+                  "value": "timeout=5"
+                }
+              ],
+              "cookie": [
+                {
+                  "expires": "Invalid Date",
+                  "domain": "",
+                  "path": ""
+                }
+              ],
+              "body": "<!DOCTYPE html>\n<html lang=\"en\">\n    <head>\n        <meta charset=\"utf-8\">\n        <title>Error</title>\n    </head>\n    <body>\n        <pre>Cannot POST /eployees</pre>\n    </body>\n</html>"
+            },
+            {
+              "name": "500 Internal server",
+              "originalRequest": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n    \"first_name\":\"ireti\",\r\n    \"last_name\":\"ogo\",\r\n    \"department\":\"It\",\r\n    \"salary\":118000,\r\n    \"manager_id\":2\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "http://localhost:3000/employees",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "3000",
+                  "path": [
+                    "employees"
+                  ]
+                }
+              },
+              "status": "Internal Server Error",
+              "code": 500,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "X-Powered-By",
+                  "value": "Express"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json",
+                  "description": "",
+                  "type": "text"
+                },
+                {
+                  "key": "Content-Length",
+                  "value": "41"
+                },
+                {
+                  "key": "ETag",
+                  "value": "W/\"29-onDpYgRRUrh7NRibxfRjMS0cY7c\""
+                },
+                {
+                  "key": "Date",
+                  "value": "Thu, 18 Jun 2026 13:26:21 GMT"
+                },
+                {
+                  "key": "Connection",
+                  "value": "keep-alive"
+                },
+                {
+                  "key": "Keep-Alive",
+                  "value": "timeout=5"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n    \"error\": \"Failed to create new employee\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "Delete employee",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:3000/employees/2",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "3000",
+              "path": [
+                "employees",
+                "2"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "500 Internal error",
+              "originalRequest": {
+                "method": "DELETE",
+                "header": [],
+                "url": {
+                  "raw": "http://localhost:3000/employees/2",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "3000",
+                  "path": [
+                    "employees",
+                    "2"
+                  ]
+                }
+              },
+              "status": "Internal Server Error",
+              "code": 500,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "X-Powered-By",
+                  "value": "Express"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json",
+                  "description": "",
+                  "type": "text"
+                },
+                {
+                  "key": "Content-Length",
+                  "value": "38"
+                },
+                {
+                  "key": "ETag",
+                  "value": "W/\"26-gErAaIv8+SVvkWSQ/R9GVeXHxtM\""
+                },
+                {
+                  "key": "Date",
+                  "value": "Thu, 18 Jun 2026 14:00:16 GMT"
+                },
+                {
+                  "key": "Connection",
+                  "value": "keep-alive"
+                },
+                {
+                  "key": "Keep-Alive",
+                  "value": "timeout=5"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n    \"error\": \"Failed to delete employees\"\n}"
+            },
+            {
+              "name": "Delete employee",
+              "originalRequest": {
+                "method": "DELETE",
+                "header": [],
+                "url": {
+                  "raw": "http://localhost:3000/employees/2",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "3000",
+                  "path": [
+                    "employees",
+                    "2"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "X-Powered-By",
+                  "value": "Express"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json",
+                  "description": "",
+                  "type": "text"
+                },
+                {
+                  "key": "Content-Length",
+                  "value": "38"
+                },
+                {
+                  "key": "ETag",
+                  "value": "W/\"26-gErAaIv8+SVvkWSQ/R9GVeXHxtM\""
+                },
+                {
+                  "key": "Date",
+                  "value": "Thu, 18 Jun 2026 14:00:16 GMT"
+                },
+                {
+                  "key": "Connection",
+                  "value": "keep-alive"
+                },
+                {
+                  "key": "Keep-Alive",
+                  "value": "timeout=5"
+                }
+              ],
+              "cookie": [
+                {
+                  "expires": "Invalid Date",
+                  "domain": "",
+                  "path": ""
+                }
+              ],
+              "body": "{\n    \"message\": \"Employee deleted\"\n}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "projects",
+      "item": [
+        {
+          "name": "Get projects",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:3000/projects",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "3000",
+              "path": [
+                "projects"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "200 OK",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "http://localhost:3000/projects",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "3000",
+                  "path": [
+                    "projects"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "X-Powered-By",
+                  "value": "Express"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json",
+                  "description": "",
+                  "type": "text"
+                },
+                {
+                  "key": "Content-Length",
+                  "value": "653"
+                },
+                {
+                  "key": "ETag",
+                  "value": "W/\"28d-Nn5cSQqyD24k6UFwDszvAX/yd+w\""
+                },
+                {
+                  "key": "Date",
+                  "value": "Thu, 18 Jun 2026 13:13:34 GMT"
+                },
+                {
+                  "key": "Connection",
+                  "value": "keep-alive"
+                },
+                {
+                  "key": "Keep-Alive",
+                  "value": "timeout=5"
+                }
+              ],
+              "cookie": [],
+              "body": "[\n    {\n        \"project_id\": 1,\n        \"project_name\": \"Cloud Migration\",\n        \"budget\": 150000,\n        \"employee_id\": 2\n    },\n    {\n        \"project_id\": 2,\n        \"project_name\": \"Database Overhaul\",\n        \"budget\": 85000,\n        \"employee_id\": 5\n    },\n    {\n        \"project_id\": 3,\n        \"project_name\": \"Automation Engine\",\n        \"budget\": 65000,\n        \"employee_id\": 4\n    },\n    {\n        \"project_id\": 5,\n        \"project_name\": \"Tv Adverts\",\n        \"budget\": 182000,\n        \"employee_id\": 1\n    },\n    {\n        \"project_id\": 4,\n        \"project_name\": \"Ui Redesign\",\n        \"budget\": 35000,\n        \"employee_id\": 3\n    },\n    {\n        \"project_id\": 6,\n        \"project_name\": \"Social Media Ads\",\n        \"budget\": 258000,\n        \"employee_id\": 4\n    },\n    {\n        \"project_id\": 7,\n        \"project_name\": \"team supervision\",\n        \"budget\": 38000,\n        \"employee_id\": 5\n    },\n    {\n        \"project_id\": 8,\n        \"project_name\": \"control room setup\",\n        \"budget\": 296000,\n        \"employee_id\": 5\n    }\n]"
+            }
+          ]
+        },
+        {
+          "name": "Get projects_status",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:3000/project_status",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "3000",
+              "path": [
+                "project_status"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "404 Invalid Query",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "http://localhost:3000/projects_status",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "3000",
+                  "path": [
+                    "projects_status"
+                  ]
+                }
+              },
+              "status": "Not Found",
+              "code": 404,
+              "_postman_previewlanguage": "html",
+              "header": [
+                {
+                  "key": "X-Powered-By",
+                  "value": "Express"
+                },
+                {
+                  "key": "Content-Security-Policy",
+                  "value": "default-src 'none'"
+                },
+                {
+                  "key": "X-Content-Type-Options",
+                  "value": "nosniff"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "text/html",
+                  "description": "",
+                  "type": "text"
+                },
+                {
+                  "key": "Content-Length",
+                  "value": "154"
+                },
+                {
+                  "key": "Date",
+                  "value": "Thu, 18 Jun 2026 13:10:32 GMT"
+                },
+                {
+                  "key": "Connection",
+                  "value": "keep-alive"
+                },
+                {
+                  "key": "Keep-Alive",
+                  "value": "timeout=5"
+                }
+              ],
+              "cookie": [],
+              "body": "<!DOCTYPE html>\n<html lang=\"en\">\n    <head>\n        <meta charset=\"utf-8\">\n        <title>Error</title>\n    </head>\n    <body>\n        <pre>Cannot GET /projects_status</pre>\n    </body>\n</html>"
+            },
+            {
+              "name": "200 OK",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "http://localhost:3000/project_status",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "3000",
+                  "path": [
+                    "project_status"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "X-Powered-By",
+                  "value": "Express"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json",
+                  "description": "",
+                  "type": "text"
+                },
+                {
+                  "key": "Content-Length",
+                  "value": "824"
+                },
+                {
+                  "key": "ETag",
+                  "value": "W/\"338-f2kimKbfMkdcEz4oHejPEOCfh14\""
+                },
+                {
+                  "key": "Date",
+                  "value": "Thu, 18 Jun 2026 13:11:47 GMT"
+                },
+                {
+                  "key": "Connection",
+                  "value": "keep-alive"
+                },
+                {
+                  "key": "Keep-Alive",
+                  "value": "timeout=5"
+                }
+              ],
+              "cookie": [],
+              "body": "[\n    {\n        \"status_id\": 1,\n        \"project_id\": 1,\n        \"status\": \"pending\",\n        \"updated_at\": \"2026-06-08T12:19:14.986Z\"\n    },\n    {\n        \"status_id\": 2,\n        \"project_id\": 2,\n        \"status\": \"completed\",\n        \"updated_at\": \"2026-06-08T12:19:14.986Z\"\n    },\n    {\n        \"status_id\": 3,\n        \"project_id\": 1,\n        \"status\": \"completed\",\n        \"updated_at\": \"2026-06-08T12:19:14.986Z\"\n    },\n    {\n        \"status_id\": 4,\n        \"project_id\": 3,\n        \"status\": \"pending\",\n        \"updated_at\": \"2026-06-08T12:19:14.986Z\"\n    },\n    {\n        \"status_id\": 5,\n        \"project_id\": 6,\n        \"status\": \"pending\",\n        \"updated_at\": \"2026-06-08T12:19:14.986Z\"\n    },\n    {\n        \"status_id\": 6,\n        \"project_id\": 5,\n        \"status\": \"in progress\",\n        \"updated_at\": \"2026-06-08T12:19:14.986Z\"\n    },\n    {\n        \"status_id\": 7,\n        \"project_id\": 4,\n        \"status\": \"pending\",\n        \"updated_at\": \"2026-06-08T12:19:14.986Z\"\n    },\n    {\n        \"status_id\": 10,\n        \"project_id\": 8,\n        \"status\": \"completed\",\n        \"updated_at\": \"2026-06-09T08:58:56.898Z\"\n    },\n    {\n        \"status_id\": 11,\n        \"project_id\": 7,\n        \"status\": \"approved\",\n        \"updated_at\": \"2026-06-09T08:58:56.898Z\"\n    }\n]"
+            }
+          ]
+        },
+        {
+          "name": "Get projects-details",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:3000/projects-details",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "3000",
+              "path": [
+                "projects-details"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "200 OK",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "http://localhost:3000/projects-details",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "3000",
+                  "path": [
+                    "projects-details"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "X-Powered-By",
+                  "value": "Express"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json",
+                  "description": "",
+                  "type": "text"
+                },
+                {
+                  "key": "Content-Length",
+                  "value": "1286"
+                },
+                {
+                  "key": "ETag",
+                  "value": "W/\"506-n9eHm38gUCfdYS9FenoXVEuy2ok\""
+                },
+                {
+                  "key": "Date",
+                  "value": "Thu, 18 Jun 2026 13:15:20 GMT"
+                },
+                {
+                  "key": "Connection",
+                  "value": "keep-alive"
+                },
+                {
+                  "key": "Keep-Alive",
+                  "value": "timeout=5"
+                }
+              ],
+              "cookie": [],
+              "body": "[\n    {\n        \"employees\": \"Anu Oluwa\",\n        \"department\": \"It\",\n        \"project_name\": \"Cloud Migration\",\n        \"budget\": 150000,\n        \"status\": \"pending\",\n        \"salary\": 45000\n    },\n    {\n        \"employees\": \"emma Joy\",\n        \"department\": \"Hr\",\n        \"project_name\": \"Database Overhaul\",\n        \"budget\": 85000,\n        \"status\": \"completed\",\n        \"salary\": 95000\n    },\n    {\n        \"employees\": \"Anu Oluwa\",\n        \"department\": \"It\",\n        \"project_name\": \"Cloud Migration\",\n        \"budget\": 150000,\n        \"status\": \"completed\",\n        \"salary\": 45000\n    },\n    {\n        \"employees\": \"Mark xavier\",\n        \"department\": \"It\",\n        \"project_name\": \"Automation Engine\",\n        \"budget\": 65000,\n        \"status\": \"pending\",\n        \"salary\": 50000\n    },\n    {\n        \"employees\": \"Mark xavier\",\n        \"department\": \"It\",\n        \"project_name\": \"Social Media Ads\",\n        \"budget\": 258000,\n        \"status\": \"pending\",\n        \"salary\": 50000\n    },\n    {\n        \"employees\": \"John November\",\n        \"department\": \"marketing\",\n        \"project_name\": \"Tv Adverts\",\n        \"budget\": 182000,\n        \"status\": \"in progress\",\n        \"salary\": 40000\n    },\n    {\n        \"employees\": \"Jacob Lanre\",\n        \"department\": \"marketing\",\n        \"project_name\": \"Ui Redesign\",\n        \"budget\": 35000,\n        \"status\": \"pending\",\n        \"salary\": 42000\n    },\n    {\n        \"employees\": \"emma Joy\",\n        \"department\": \"Hr\",\n        \"project_name\": \"control room setup\",\n        \"budget\": 296000,\n        \"status\": \"completed\",\n        \"salary\": 95000\n    },\n    {\n        \"employees\": \"emma Joy\",\n        \"department\": \"Hr\",\n        \"project_name\": \"team supervision\",\n        \"budget\": 38000,\n        \"status\": \"approved\",\n        \"salary\": 95000\n    },\n    {\n        \"employees\": \"florence jaguda\",\n        \"department\": \"Hr\",\n        \"project_name\": null,\n        \"budget\": null,\n        \"status\": null,\n        \"salary\": 139500\n    }\n]"
+            }
+          ]
+        },
+        {
+          "name": "Get completed projects",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:3000/completed-projects",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "3000",
+              "path": [
+                "completed-projects"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "Get completed projects",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "http://localhost:3000/completed-projects",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "3000",
+                  "path": [
+                    "completed-projects"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "X-Powered-By",
+                  "value": "Express"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json",
+                  "description": "",
+                  "type": "text"
+                },
+                {
+                  "key": "Content-Length",
+                  "value": "387"
+                },
+                {
+                  "key": "ETag",
+                  "value": "W/\"183-p57/CMm4exLhxxJILrFcieOF/3w\""
+                },
+                {
+                  "key": "Date",
+                  "value": "Thu, 18 Jun 2026 13:20:04 GMT"
+                },
+                {
+                  "key": "Connection",
+                  "value": "keep-alive"
+                },
+                {
+                  "key": "Keep-Alive",
+                  "value": "timeout=5"
+                }
+              ],
+              "cookie": [
+                {
+                  "expires": "Invalid Date",
+                  "domain": "",
+                  "path": ""
+                }
+              ],
+              "body": "[\n    {\n        \"fullname\": \"Anu Oluwa\",\n        \"department\": \"It\",\n        \"project_name\": \"Cloud Migration\",\n        \"budget\": 150000,\n        \"status\": \"completed\",\n        \"salary\": 45000\n    },\n    {\n        \"fullname\": \"emma Joy\",\n        \"department\": \"Hr\",\n        \"project_name\": \"Database Overhaul\",\n        \"budget\": 85000,\n        \"status\": \"completed\",\n        \"salary\": 95000\n    },\n    {\n        \"fullname\": \"emma Joy\",\n        \"department\": \"Hr\",\n        \"project_name\": \"control room setup\",\n        \"budget\": 296000,\n        \"status\": \"completed\",\n        \"salary\": 95000\n    }\n]"
+            }
+          ]
+        },
+        {
+          "name": "Get pending projects",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:3000/pending-projects",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "3000",
+              "path": [
+                "pending-projects"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "Get pending projects",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "http://localhost:3000/pending-projects",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "3000",
+                  "path": [
+                    "pending-projects"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "X-Powered-By",
+                  "value": "Express"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json",
+                  "description": "",
+                  "type": "text"
+                },
+                {
+                  "key": "Content-Length",
+                  "value": "783"
+                },
+                {
+                  "key": "ETag",
+                  "value": "W/\"30f-YTZCLowOEtCF4Kqd2t3XHJ8CJv8\""
+                },
+                {
+                  "key": "Date",
+                  "value": "Thu, 18 Jun 2026 13:21:22 GMT"
+                },
+                {
+                  "key": "Connection",
+                  "value": "keep-alive"
+                },
+                {
+                  "key": "Keep-Alive",
+                  "value": "timeout=5"
+                }
+              ],
+              "cookie": [
+                {
+                  "expires": "Invalid Date",
+                  "domain": "",
+                  "path": ""
+                }
+              ],
+              "body": "[\n    {\n        \"employees\": \"John November\",\n        \"department\": \"marketing\",\n        \"project_name\": \"Tv Adverts\",\n        \"budget\": 182000,\n        \"status\": \"in progress\",\n        \"salary\": 40000\n    },\n    {\n        \"employees\": \"Anu Oluwa\",\n        \"department\": \"It\",\n        \"project_name\": \"Cloud Migration\",\n        \"budget\": 150000,\n        \"status\": \"pending\",\n        \"salary\": 45000\n    },\n    {\n        \"employees\": \"Jacob Lanre\",\n        \"department\": \"marketing\",\n        \"project_name\": \"Ui Redesign\",\n        \"budget\": 35000,\n        \"status\": \"pending\",\n        \"salary\": 42000\n    },\n    {\n        \"employees\": \"Mark xavier\",\n        \"department\": \"It\",\n        \"project_name\": \"Automation Engine\",\n        \"budget\": 65000,\n        \"status\": \"pending\",\n        \"salary\": 50000\n    },\n    {\n        \"employees\": \"Mark xavier\",\n        \"department\": \"It\",\n        \"project_name\": \"Social Media Ads\",\n        \"budget\": 258000,\n        \"status\": \"pending\",\n        \"salary\": 50000\n    },\n    {\n        \"employees\": \"emma Joy\",\n        \"department\": \"Hr\",\n        \"project_name\": \"team supervision\",\n        \"budget\": 38000,\n        \"status\": \"approved\",\n        \"salary\": 95000\n    }\n]"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "event": [
+    {
+      "listen": "test",
+      "script": {
+        "type": "text/javascript",
+        "exec": [
+          "const statusCode = pm.response.code;",
+          "const errorCodes = [400, 401, 403, 404, 500, 502, 503];",
+          "",
+          "// 1. Console Warn on Errors",
+          "if (errorCodes.includes(statusCode)) {",
+          "    console.warn('[ALERT] Bad Result Code: ' + statusCode);",
+          "}",
+          "",
+          "// 2. Success Tests",
+          "if (statusCode === 200) {",
+          "    pm.test('Status is 200 OK', () => { pm.response.to.have.status(200); });",
+          "    pm.test('Response time under 800ms', () => { pm.expect(pm.response.responseTime).to.be.below(800); });",
+          "    pm.test('JSON is not empty', () => {",
+          "        const data = pm.response.json();",
+          "        pm.expect(Object.keys(data).length).to.be.above(0);",
+          "    });",
+          "}"
+        ]
+      }
+    }
+  ]
+}

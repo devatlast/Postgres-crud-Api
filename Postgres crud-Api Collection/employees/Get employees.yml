@@ -1,0 +1,92 @@
+info:
+  name: Get employees
+  type: http
+  seq: 1
+
+http:
+  method: GET
+  url: http://localhost:3000/employees
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+examples:
+  - name: Get employees
+    request:
+      url: http://localhost:3000/employees
+      method: GET
+    response:
+      status: 200
+      statusText: OK
+      headers:
+        - name: X-Powered-By
+          value: Express
+        - name: Content-Type
+          value: application/json
+        - name: Content-Length
+          value: "608"
+        - name: ETag
+          value: W/"260-8pdN1RJbihVWsIyoO15q3CtShUg"
+        - name: Date
+          value: Thu, 18 Jun 2026 12:58:38 GMT
+        - name: Connection
+          value: keep-alive
+        - name: Keep-Alive
+          value: timeout=5
+      body:
+        type: json
+        data: |-
+          [
+              {
+                  "id": 1,
+                  "first_name": "John",
+                  "last_name": "November",
+                  "department": "marketing",
+                  "salary": 40000,
+                  "manager_id": 2
+              },
+              {
+                  "id": 2,
+                  "first_name": "Anu",
+                  "last_name": "Oluwa",
+                  "department": "It",
+                  "salary": 45000,
+                  "manager_id": 2
+              },
+              {
+                  "id": 3,
+                  "first_name": "Jacob",
+                  "last_name": "Lanre",
+                  "department": "marketing",
+                  "salary": 42000,
+                  "manager_id": 2
+              },
+              {
+                  "id": 4,
+                  "first_name": "Mark",
+                  "last_name": "xavier",
+                  "department": "It",
+                  "salary": 50000,
+                  "manager_id": 2
+              },
+              {
+                  "id": 5,
+                  "first_name": "emma",
+                  "last_name": "Joy",
+                  "department": "Hr",
+                  "salary": 95000,
+                  "manager_id": 1
+              },
+              {
+                  "id": 6,
+                  "first_name": "florence",
+                  "last_name": "jaguda",
+                  "department": "Hr",
+                  "salary": 139500,
+                  "manager_id": null
+              }
+          ]
