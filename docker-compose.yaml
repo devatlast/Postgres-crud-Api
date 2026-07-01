@@ -1,0 +1,24 @@
+services:
+   api:
+     build: .
+     container_name: postgres-crudapp
+    
+     ports:
+     - "3000:3000"
+     environment:
+       DB_HOST: host.docker.internal
+       DB_PORT: 5432
+       DB_USER: postgres
+       DB_PASSWORD: Olarotimi
+       DB_NAME: company_db
+     volumes:
+       - .:/app
+     networks:
+       water:
+         ipv4_address: 192.168.92.23
+networks:
+  water:
+    ipam:
+      driver: default
+      config:
+        - subnet: "192.168.92.0/24"
