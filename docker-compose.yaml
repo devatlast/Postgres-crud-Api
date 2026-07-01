@@ -1,16 +1,28 @@
 services:
+   postgres:
+     image: postgres:17
+     container_name: postgres-db
+     environment:
+       POSTGRES_USER: postgres
+       POSTGRES_PASSWORD: Olarotimi
+       POSTGRES_DB: company_db
+     ports:
+      - "5432:5432"
+
    api:
      build: .
      container_name: postgres-crudapp
     
      ports:
-     - "3000:3000"
+       - "3000:3000"
      environment:
-       DB_HOST: host.docker.internal
+       DB_HOST: postgres
        DB_PORT: 5432
        DB_USER: postgres
        DB_PASSWORD: Olarotimi
        DB_NAME: company_db
+     depends_on: 
+       - postgres
      volumes:
        - .:/app
      networks:
